@@ -1,0 +1,7 @@
+# Los scripts que corren dentro del contenedor deben quedar con fin de linea LF
+# aunque se clonen en Windows con core.autocrlf=true.
+*.sh            text eol=lf
+Dockerfile      text eol=lf
+docker/*.conf   text eol=lf
+docker/*.ini    text eol=lf
+*.sql           -diff
