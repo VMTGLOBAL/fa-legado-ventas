@@ -1,0 +1,7 @@
+.git
+herramientas
+docs
+db/semilla
+**/__pycache__
+*.zip
+.env

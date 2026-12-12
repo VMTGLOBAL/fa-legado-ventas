@@ -1,0 +1,39 @@
+# Legado de ventas en tu maquina: http://localhost:8080
+#   docker compose up --build
+# Usa "localhost": FrontAccounting no deja iniciar sesion por HTTP en otros nombres.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fa
+      MYSQL_USER: fa
+      MYSQL_PASSWORD: fa-local
+    ports:
+      - "${FA_PUERTO_DB:-3307}:3306"   # para mirar la base con tu cliente favorito
+    volumes:
+      - datos:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 5s
+      retries: 30
+      start_period: 60s   # la primera vez MySQL tarda en inicializar el volumen
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${FA_PUERTO:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: fa
+      DB_USER: fa
+      DB_PASSWORD: fa-local
+      FA_ADMIN_PASSWORD: ${FA_ADMIN_PASSWORD:-Admin-Local-2026}
+      FA_ALUMNO_PASSWORD: ${FA_ALUMNO_PASSWORD:-Alumno-Local-2026}
+      FA_REINICIAR_DATOS: ${FA_REINICIAR_DATOS:-no}
+
+volumes:
+  datos:

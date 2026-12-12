@@ -1,0 +1,24 @@
+# Generados por docker/bootstrap.php al arrancar
+app/config.php
+app/config_db.php
+app/installed_extensions.php
+app/company/0/installed_extensions.php
+app/lang/installed_languages.inc
+app/lang/*/LC_MESSAGES/*.php
+!app/lang/*/LC_MESSAGES/index.php
+# Archivos de trabajo de FrontAccounting
+app/tmp/*
+!app/tmp/index.php
+app/company/0/js_cache/*
+!app/company/0/js_cache/index.php
+app/company/0/pdf_files/*
+!app/company/0/pdf_files/index.php
+app/company/0/backup/*
+!app/company/0/backup/index.php
+# Herramientas
+herramientas/salida/
+__pycache__/
+.env
+
+# Respaldos que deja xampp/preparar.php
+app/*.antes-de-xampp
