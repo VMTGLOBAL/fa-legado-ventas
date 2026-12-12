@@ -6,7 +6,7 @@ services:
     image: mysql:8.4
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: fa
+      MYSQL_DATABASE: fa_legado
       MYSQL_USER: fa
       MYSQL_PASSWORD: fa-local
     ports:
@@ -28,7 +28,7 @@ services:
       - "${FA_PUERTO:-8080}:80"
     environment:
       DB_HOST: db
-      DB_NAME: fa
+      DB_NAME: fa_legado
       DB_USER: fa
       DB_PASSWORD: fa-local
       FA_ADMIN_PASSWORD: ${FA_ADMIN_PASSWORD:-Admin-Local-2026}

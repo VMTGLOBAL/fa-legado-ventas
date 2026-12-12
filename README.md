@@ -47,7 +47,7 @@ La primera vez tarda unos minutos: descarga las imágenes `php:8.3-apache` y `my
 | `admin` | `Admin-Local-2026` | Administrador del sistema |
 | `alumno` | `Alumno-Local-2026` | Ventas (taller): cotiza, vende, despacha, factura y cobra |
 
-La base queda expuesta en el puerto 3307 (usuario `root`, clave `root`) por si quieres explorarla con DBeaver, HeidiSQL o MySQL Workbench.
+La base, `fa_legado` (el mismo nombre que con XAMPP), queda expuesta en el puerto 3307 (usuario `root`, clave `root`) por si quieres explorarla con DBeaver, HeidiSQL o MySQL Workbench.
 
 | Para | Comando |
 |---|---|
@@ -55,6 +55,7 @@ La base queda expuesta en el puerto 3307 (usuario `root`, clave `root`) por si q
 | Detener sin perder datos | `docker compose stop` |
 | Volver a arrancar | `docker compose start` |
 | Borrar todo y empezar de cero | `docker compose down -v` y luego `docker compose up -d` |
+| Arranque con «No existe la base fa_legado» (el volumen es de cuando la base se llamaba `fa`) | `docker compose down -v` y luego `docker compose up --build -d`, una vez |
 | Reconstruir después de cambiar código | `docker compose up --build -d` |
 
 Para cambiar claves o puertos, crea un archivo `.env` junto a `docker-compose.yml`:
